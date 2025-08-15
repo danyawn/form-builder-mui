@@ -1,0 +1,39 @@
+{
+  "id": "ba1bf81d-8fc1-4a1a-a79f-8db65d54860f",
+  "title": "New Form",
+  "description": "Form description",
+  "json": {
+    "title": "New Form",
+    "pages": [
+      {
+        "name": "page1",
+        "title": "Form",
+        "elements": [
+          {
+            "id": "bdeb5acc-0fc6-4464-81f2-5836c9e52ff4",
+            "type": "text",
+            "name": "text_1755231743308_51ux4hu4z",
+            "title": "New text",
+            "isRequired": false
+          },
+          {
+            "id": "3866b34f-eaef-4abe-99b7-654ff6318a05",
+            "type": "number",
+            "name": "number_1755231744975_i31q38cj3",
+            "title": "New number",
+            "isRequired": false
+          },
+          {
+            "id": "0b948bea-c297-4417-84fa-ab69a3ee605c",
+            "type": "datetime-local",
+            "name": "datetime_local_1755231746575_n1fo00bdw",
+            "title": "New datetime-local",
+            "isRequired": false
+          }
+        ]
+      }
+    ]
+  },
+  "createdAt": "2025-08-15T04:22:40.493Z",
+  "updatedAt": "2025-08-15T04:22:33.707Z"
+}

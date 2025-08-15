@@ -1,0 +1,34 @@
+{
+  "id": "19d94ffb-1ea5-4009-a083-cad29bb16b05",
+  "title": "New Form",
+  "description": "Form description",
+  "json": {
+    "title": "New Form",
+    "pages": [
+      {
+        "name": "page1",
+        "title": "Form",
+        "elements": [
+          {
+            "id": "f1573e2d-b5ad-4892-b4c8-851e3705c914",
+            "type": "text",
+            "name": "golongan_darah",
+            "title": "Golongan Darah",
+            "isRequired": false,
+            "placeholder": "Masukkan golongan darah..."
+          },
+          {
+            "id": "373ffcef-75cc-430f-850a-29321d472f95",
+            "type": "text",
+            "name": "full_name",
+            "title": "Nama Pasien",
+            "isRequired": true,
+            "placeholder": "Enter text..."
+          }
+        ]
+      }
+    ]
+  },
+  "createdAt": "2025-08-15T04:54:19.901Z",
+  "updatedAt": "2025-08-15T04:54:16.756Z"
+}

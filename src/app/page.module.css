@@ -2,9 +2,17 @@
   --gray-rgb: 0, 0, 0;
   --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
   --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
+  --primary: #1976d2;
+  --primary-light: #42a5f5;
+  --primary-dark: #1565c0;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --border: #e0e0e0;
+  --text-primary: #212121;
+  --text-secondary: #757575;
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
+  --button-primary-hover: #1565c0;
+  --button-secondary-hover: #f5f5f5;
 
   display: grid;
   grid-template-rows: 20px 1fr 20px;
@@ -13,7 +21,9 @@
   min-height: 100svh;
   padding: 80px;
   gap: 64px;
-  font-family: var(--font-geist-sans);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,8 +31,16 @@
     --gray-rgb: 255, 255, 255;
     --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
     --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
+    --primary: #90caf9;
+    --primary-light: #42a5f5;
+    --primary-dark: #1976d2;
+    --background: #121212;
+    --surface: #1e1e1e;
+    --border: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
 
-    --button-primary-hover: #ccc;
+    --button-primary-hover: #1976d2;
     --button-secondary-hover: #1a1a1a;
   }
 }
@@ -32,93 +50,115 @@
   flex-direction: column;
   gap: 32px;
   grid-row-start: 2;
+  background: var(--surface);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border);
+  max-width: 600px;
+  width: 100%;
 }
 
 .main ol {
-  font-family: var(--font-geist-mono);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
   padding-left: 0;
   margin: 0;
   font-size: 14px;
   line-height: 24px;
   letter-spacing: -0.01em;
   list-style-position: inside;
+  color: var(--text-secondary);
 }
 
 .main li:not(:last-of-type) {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .main code {
   font-family: inherit;
   background: var(--gray-alpha-100);
-  padding: 2px 4px;
-  border-radius: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
   font-weight: 600;
+  color: var(--primary);
+  border: 1px solid var(--border);
 }
 
 .ctas {
   display: flex;
   gap: 16px;
+  margin-top: 16px;
 }
 
 .ctas a {
   appearance: none;
-  border-radius: 128px;
+  border-radius: 12px;
   height: 48px;
-  padding: 0 20px;
+  padding: 0 24px;
   border: 1px solid transparent;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+  transition: all 0.2s ease;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
   line-height: 20px;
-  font-weight: 500;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
 }
 
 a.primary {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--primary);
+  color: white;
   gap: 8px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+}
+
+a.primary:hover {
+  background: var(--button-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
 }
 
 a.secondary {
-  border-color: var(--gray-alpha-200);
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
   min-width: 158px;
+}
+
+a.secondary:hover {
+  background: var(--button-secondary-hover);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .footer {
   grid-row-start: 3;
   display: flex;
   gap: 24px;
+  color: var(--text-secondary);
 }
 
 .footer a {
   display: flex;
   align-items: center;
   gap: 8px;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: var(--primary);
 }
 
 .footer img {
   flex-shrink: 0;
+  opacity: 0.7;
 }
 
 /* Enable hover only on non-touch devices */
 @media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-
   .footer a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -127,12 +167,14 @@ a.secondary {
 
 @media (max-width: 600px) {
   .page {
-    padding: 32px;
+    padding: 32px 16px;
     padding-bottom: 80px;
   }
 
   .main {
     align-items: center;
+    padding: 24px;
+    margin: 0 16px;
   }
 
   .main ol {
@@ -141,12 +183,14 @@ a.secondary {
 
   .ctas {
     flex-direction: column;
+    width: 100%;
   }
 
   .ctas a {
     font-size: 14px;
-    height: 40px;
-    padding: 0 16px;
+    height: 44px;
+    padding: 0 20px;
+    width: 100%;
   }
 
   a.secondary {
@@ -157,11 +201,16 @@ a.secondary {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+    gap: 16px;
   }
 }
 
 @media (prefers-color-scheme: dark) {
   .logo {
     filter: invert();
+  }
+  
+  .main {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
 }
